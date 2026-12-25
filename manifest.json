@@ -1,0 +1,1 @@
+{"manifest_version":3,"name":"Sakura Tab","version":"0.1.0","chrome_url_overrides":{"newtab":"index.html"},"content_security_policy":{"extension_pages":"script-src 'self'; object-src 'none'; img-src 'self' blob: data:; media-src 'self' blob:; connect-src 'none'; font-src 'self' data:; style-src 'self' 'unsafe-inline'"}}
