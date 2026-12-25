@@ -1,0 +1,59 @@
+/* Keep the glass and shadows static. Only the panel and scrim move. */
+body dialog,body #themes,body #studio{
+ box-shadow:inset 0 1px 1px var(--glass-edge),inset 0 -1px 4px var(--glint),
+   0 2px 5px #020d201c,0 10px 24px #03112224,0 30px 72px -14px #03112259;
+ overscroll-behavior:contain;
+}
+body dialog::backdrop{
+ background:radial-gradient(ellipse at 50% 42%,#0713231a,#03102252);
+ backdrop-filter:blur(4px);
+}
+/* Keep the preview area true to the chosen wallpaper and tint. */
+body :is(#themes,#studio)::backdrop{
+ background:transparent;
+ backdrop-filter:none;
+}
+body #themes{flex-direction:column;gap:12px}
+dialog:not([open]),dialog:not([open])::backdrop{pointer-events:none}
+
+@media(prefers-reduced-motion:no-preference){
+ body dialog,body #themes,body #studio{
+  --rest:translateY(9px) scale(.964);
+  transform:var(--rest);
+  transition:opacity 158ms ease-in,transform 192ms cubic-bezier(.4,0,.65,.5),
+    display 200ms allow-discrete,overlay 200ms allow-discrete;
+ }
+ body #themes,body #studio{
+  --rest:translateX(26px) scale(.985);
+  transform-origin:right center;
+ }
+ body dialog[open],body #themes[open],body #studio[open]{
+  animation:none;
+  transform:none;
+  transition-duration:154ms,308ms,308ms,308ms;
+  transition-timing-function:ease-out,cubic-bezier(.18,.86,.24,1.045),linear,linear;
+ }
+ @starting-style{
+  body dialog[open],body #themes[open],body #studio[open]{
+   transform:var(--rest);
+   opacity:0;
+  }
+ }
+ body dialog::backdrop{
+  transition:opacity 205ms ease-out,display 210ms allow-discrete,overlay 210ms allow-discrete;
+ }
+ /* Folder geometry and opacity are controlled by the icon transition. */
+ body dialog.folder-motion{
+  transform:none;
+  transition:display 260ms allow-discrete,overlay 260ms allow-discrete;
+ }
+ body dialog.folder-motion::backdrop{
+  transition-duration:240ms,260ms,260ms;
+ }
+}
+@media(max-width:520px) and (prefers-reduced-motion:no-preference){
+ body #themes,body #studio{
+  --rest:translateY(18px) scale(.98);
+  transform-origin:center bottom;
+ }
+}
