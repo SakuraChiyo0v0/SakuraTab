@@ -1,0 +1,26 @@
+.focusKey{font:13px Manrope,sans-serif;border:1px solid #fff5;padding:1px 7px;border-radius:6px;opacity:.8;transition:opacity .15s}
+#bar:focus-within .focusKey{opacity:0}
+#results{background:linear-gradient(125deg,#223b53fa,#101e30fa);backdrop-filter:none;box-shadow:0 18px 50px #05112045,inset 0 1px #fff2;border-radius:21px;text-align:left;max-height:none;overflow:hidden;padding:7px;top:100%;margin-top:11px}
+#choices{max-height:min(32vh,332px);overflow:auto;position:relative;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#fff4 transparent}
+#choices [role=option]{display:flex;align-items:center;gap:14px;cursor:pointer;border-radius:14px;min-height:46px;padding:8px 15px;transition:background-color .11s}
+#choices [aria-selected=true]{background:#d3ecff24}
+#choices [role=option]::after{content:"↵";flex:none;opacity:0}
+#choices [aria-selected=true]::after{opacity:.82}
+#choices b,#choices img{flex:none;width:19px;height:19px;text-align:center}
+#choices span,#choices small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#choices span{flex:1}
+#choices small{color:#d9ecff;max-width:42%;font-size:12px}
+#results .hints,#results .empty{padding:11px 14px 5px;font-size:12px;color:#c1d2e2}
+#results .hints{margin-top:5px;border-top:1px solid #ffffff1e}
+#results .empty{padding-block:16px}
+#results:not(:empty){animation:search-in .16s cubic-bezier(.2,.8,.2,1)}
+@keyframes search-in{from{opacity:0;transform:translateY(-5px)}}
+@media(max-height:675px){#choices{max-height:24vh}#results .hints{display:none}}
+@media(max-width:520px){.focusKey{display:none}#bar{gap:0;padding-inline:10px}#q{font-size:14px}#results .hints{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#results:not(:empty){animation:none}#choices [role=option],.focusKey{transition:none}}
+#choices{overflow-anchor:none}
+#choices [role=option]{height:46px}
+#results .spacer{pointer-events:none}
+#results:not(:empty){display:flex;flex-direction:column;max-height:var(--result-room)}
+#results.above{top:auto;bottom:100%;margin:0 0 11px}
+#results .hints{flex:none}
