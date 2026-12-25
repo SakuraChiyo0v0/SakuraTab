@@ -1,5 +1,5 @@
 #wall{isolation:isolate;overflow:hidden;background-image:none}
-#wall>*{position:absolute;filter:none;transform:none;pointer-events:none}
+#wall>*{position:absolute;filter:blur(var(--soft,0px));transform:scale(calc(1 + var(--soft,0px) / 400px));pointer-events:none}
 #wall:after{position:absolute}
 @media(prefers-reduced-motion:no-preference){
  body:not(:has(#studio[open])) #wall:after{transition:background-color .24s ease-out}
