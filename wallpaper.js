@@ -116,7 +116,11 @@ const wallpaper=(()=>{
  const chosen=()=>visible()?draft:{...config(),id:shuffleId||config().id}
  function effect(c){
   wall.style.setProperty('--shade',Math.min(100,Math.max(0,Number(c.shade)||0))/100)
-  current?.el.style.setProperty('--soft',Math.min(30,Math.max(0,Number(c.blur)||0))+'px')
+  if(!current)return
+  // Keep the video on its native composition path when blur is disabled.
+  const blur=Math.min(30,Math.max(0,Number(c.blur)||0))
+  current.el.style.filter=blur?'blur('+blur+'px)':''
+  current.el.style.transform=blur?'scale('+(1+blur/400)+')':''
  }
  const initial=s?.pages?.[s.page]?.wallpaper||s?.wallpaper||{id:'lake',shade:s?.shade??14}
  if(!document.hidden&&initial.id==='lake'){

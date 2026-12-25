@@ -140,8 +140,12 @@ const lens=(()=>{
   const rect=active.getBoundingClientRect()
   if(!rect.width||!rect.height||x<rect.left||x>rect.right||y<rect.top||y>rect.bottom)return leave()
   const u=(x-rect.left)/rect.width,v=(y-rect.top)/rect.height
-  active.style.setProperty('--sx',(u*100).toFixed(1)+'%')
-  active.style.setProperty('--sy',(v*100).toFixed(1)+'%')
+  // Only the search bar and cards paint a radial highlight. The other
+  // surfaces use the edge angle alone.
+  if(active.matches('#bar,.tile')){
+   active.style.setProperty('--sx',(u*100).toFixed(1)+'%')
+   active.style.setProperty('--sy',(v*100).toFixed(1)+'%')
+  }
   if(Math.hypot(u-.5,v-.5)>.08)
    active.style.setProperty('--ray',Math.round(Math.atan2(v-.5,u-.5)*180/Math.PI+90)+'deg')
   active.classList.add('lit')
